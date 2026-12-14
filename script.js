@@ -215,7 +215,7 @@ function canon(QRNG) {
 
 async function fetchAndReveal() {
 	try {
-		const res = await fetch("https://qrngproxy.vercel.app/api/proxy", {
+		const res = await fetch("https://qrngproxy.vercel.app/api/proxy?length=1", {
 			cache: "no-store"
 		});
 
