@@ -3,33 +3,32 @@ const leisureImages = [
 		src : "01_HoD.jpg",
 		attributes : ["invisibility", "helm of domination", "mythos", "dream", "jailer"],
 		text : "The helm of darkness is passed in Succession, starting with Hades. (You will note that Hades is Jailer of the Damned.) After it was stolen by Ares, it is the default Helm of All Greek Warriors."
-	}
-	,
+	},
 	{
 		src: "02_invisibles.png",
 		attributes : ["invisibility", "helm of domination", "dream", "jailer"],
 		text : "The Invisible Order of Rosicrucians, may be associated with the Jailer. Naturally, Aleister Crowley's Deck is banned, in prison."
 	},
-    {
-    	src : "04_simon_adventure_time.webp",
-    	attributes : ["simon", "GNK", "mythos", "helm of domination"],
-    	text : "Note the former name of the Ice King is 'Simon'. He was a scholar who found the 'Ice Crown', and went mad."
-    },
-    {
-    	src : "05_jailer.png",
-    	attributes : ["GNK", "frostmourne", "helm of domination", "jailer"],
-    	text: "AI seems to confuse the Current Lich King with the Jailer, who actually created Frostmourne and the Helm of Domination."
-    },
-    {
-    	src : "06_simon_ice_crown.webp",
-    	attributes : ["GNK", "helm of domination", "simon"],
-    	text : "Simon found the Ice Crown and went mad. This may be seen as an Archetype of the Helm of Domination."
-    },
-    {
+	{
+		src : "04_simon_adventure_time.webp",
+		attributes : ["simon", "GNK", "mythos", "helm of domination"],
+		text : "Note the former name of the Ice King is 'Simon'. He was a scholar who found the 'Ice Crown', and went mad."
+	},
+	{
+		src : "05_jailer.png",
+		attributes : ["GNK", "frostmourne", "helm of domination", "jailer"],
+		text: "AI seems to confuse the Current Lich King with the Jailer, who actually created Frostmourne and the Helm of Domination."
+	},
+	{
+		src : "06_simon_ice_crown.webp",
+		attributes : ["GNK", "helm of domination", "simon"],
+		text : "Simon found the Ice Crown and went mad. This may be seen as an Archetype of the Helm of Domination."
+	},
+	{
 		src : "07_frozen_crown.jpg",
 		attributes : ["GNK", "helm of domination", "ice queen", "mythos"],
 		text : "Jade knows about the Crown, as you can see in this image. This is the General Archetype of 'Ice Queen', or, 'Imaginary Princess'."
-    },
+	},
 	{
 		src: "08_jon_snow_reborn.webp",
 		attributes : ["GNK", "resurrection"],
@@ -46,7 +45,7 @@ const leisureImages = [
 		text : "The last French monarch was 'prophesied' to restore monarchy and become Holy Roman Emperor, but the prophecies said he must first be 'Resurrected.' Earlier French monarchs thought they were the Great Catholic Monarch, and the consequence is known as the Templar Curse on the Merovingians."
 	},
 	{
-		src: "11_tolkien_return.jpg",
+		src : "11_tolkien_return.jpg",
 		attributes : ["GNK", "resurrection", "helm of domination", "mythos"],
 		text : "The Return of the King is Catholic Lore or MythOS, which may or may not be canonized by Frostmourne."
 	},
@@ -57,7 +56,7 @@ const leisureImages = [
 	},
 	{
 		src : "13_ice_king.webp",
-		attributes : ["GNK", "frozen throne", "helm of domination"]		,
+		attributes : ["GNK", "frozen throne", "helm of domination"],
 		text : "I'll just take this moment to say that Frostmourne has the power to 'canonize,' i.e., make a fragment of mythos canon or non-canon. N.B. Ice King doesn't have Frostmourne, but rather some sort of Spear, in this image."
 	},
 	{
@@ -116,7 +115,7 @@ const leisureImages = [
 		text : "An overhead picture, where the text can clearly be seen, got slid on Google Images, but the shirt of this recently canonized Saint actually says North. (Whether the outfit is actually canonized by the GNK remains to be decided)."
 	},
 	{
-		src: "25_arthas_scourge.webp",
+		src : "25_arthas_scourge.webp",
 		attributes : ["scourge", "GNK", "lich king"],
 		text : "Arthas is a 'Lich King' (technically in the Universal Lore, a Warlock, but in Warcraft a Death-Knight), because he summons undead. "
 	},
@@ -131,7 +130,7 @@ const leisureImages = [
 		text : "You should see clearly that the Scourge of Lorderon is paralleled in the Game of Thrones MythOS, in the Winter of the Night King."
 	},
 	{
-		src: "28_ice_queen_0.png",
+		src : "28_ice_queen_0.png",
 		attributes : ["ice queen", "dream", "mythos", "GNK"],
 		text : "Quintessential Ice Queen, singing 'Summertime Sadness', i.e., Winter is Coming: She is indeed dressed like Scourge."
 	},
@@ -165,7 +164,6 @@ const leisureImages = [
 		attributes : ["GNK", "jailer", "frozen throne"],
 		text : "'Ice Queen' (non-canonized):<br>'His inability to stop<br>What once cursed the land<br>Was turning him insane<br>And his journey did begin'"
 	},
-	
 	{
 		src : "37_poppy_fill_the_crown.png",
 		attributes : ["GNK", "resurrection", "white horseman", "jailer"],
@@ -198,45 +196,59 @@ const leisureImages = [
 	}
 ];
 
-document.addEventListener('DOMContentLoaded', init, false);
+document.addEventListener("DOMContentLoaded", init, false);
 
 function canon(QRNG) {
-    console.log(QRNG);
-    const candidateArr = leisureImages.filter(e =>
-        leisureImages.some(a =>
-            a !== e && e.attributes.some(attr => a.attributes.includes(attr))
-        )
-    );
-    return candidateArr[QRNG % candidateArr.length];
+	console.log(QRNG);
+	const candidateArr = leisureImages.filter(e =>
+		leisureImages.some(a =>
+			a !== e && e.attributes.some(attr => a.attributes.includes(attr))
+		)
+	);
+
+	if (Number.isNaN(QRNG) || QRNG < 0 || candidateArr.length === 0) {
+		return null;
+	}
+
+	return candidateArr[QRNG % candidateArr.length];
 }
 
 async function fetchAndReveal() {
-    try {
-        const res = await fetch("https://qrngproxy.vercel.app/api/proxy");
-        const data = await res.json();
-        console.info("[QRNG / proxy json]:", data);
-        
-        // data.qrn is parsed from hex directly into an integer
-        const randomInt = parseInt(data.qrn, 16);
-        console.info("[QRNG / integer]:", randomInt)
-        const selectedSlide = canon(randomInt);
-        console.info("[lesiureImages slide:]", selectedSlide)
-        
-        if (selectedSlide) {
-            reveal(selectedSlide);
-        }
-    } catch (err) {
-        console.error("Failed to fetch QRNG:", err);
-    }
+	try {
+		const res = await fetch("https://qrngproxy.vercel.app/api/proxy", {
+			cache: "no-store"
+		});
+
+		if (!res.ok) {
+			throw new Error(`HTTP ${res.status}`);
+		}
+
+		const data = await res.json();
+		console.info("[QRNG / proxy json]:", data);
+
+		// data.qrn is parsed from hex directly into an integer
+		const randomInt = parseInt(data.qrn, 16);
+		console.info("[QRNG / integer]:", randomInt);
+
+		const selectedSlide = canon(randomInt);
+		console.info("[leisureImages slide]:", selectedSlide);
+
+		if (selectedSlide) {
+			reveal(selectedSlide);
+		}
+	} catch (err) {
+		console.error("Failed to fetch QRNG:", err);
+	}
 }
 
-async function init() {
-    //fetchAndReveal();
-    fetchAndReveal();
-    setInterval(fetchAndReveal, 6667);
+function init() {
+	fetchAndReveal();
+	setInterval(fetchAndReveal, 6667);
 }
 
 function reveal(slide) {
-    const theatre = document.getElementsByClassName("theatre")[0];
-    theatre.innerHTML = `<img src="image/${slide.src}" alt=""><br><p>${slide.text}</p>`;
+	const theatre = document.getElementsByClassName("theatre")[0];
+	if (theatre) {
+		theatre.innerHTML = `<img src="image/${slide.src}" alt="${slide.src}"><br><p>${slide.text}</p>`;
+	}
 }
